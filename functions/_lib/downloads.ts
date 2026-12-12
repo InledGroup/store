@@ -56,6 +56,7 @@ export function browserOf(ua: string): string {
 }
 
 export function osOf(ua: string): string {
+  if (/Pulsar ?OS/i.test(ua)) return 'Pulsar OS';
   if (/Windows NT|Windows Phone/.test(ua)) return 'Windows';
   if (/Android/.test(ua)) return 'Android';
   if (/iPhone|iPad|iPod/.test(ua)) return 'iOS';

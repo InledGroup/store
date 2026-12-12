@@ -36,13 +36,15 @@ const developerHandle = pkg.developer
 
 const facts = [
   audit ? { label: 'Security', value: `${audit.score}/100`, small: audit.status || '' } : null,
-  downloads > 0 ? { label: 'Downloads', value: formatDownloads(downloads) } : null,
+  downloads > 0
+    ? { label: 'Downloads', value: formatDownloads(downloads), live: pkg.id, base: downloads }
+    : null,
   { label: 'Category', value: pkg.category },
   pkg.developer ? { label: 'Developer', value: pkg.developer } : null,
   pkg.version ? { label: 'Version', value: pkg.version } : null,
   size ? { label: 'Size', value: size } : null,
   pkg.license ? { label: 'License', value: pkg.license } : null,
-].filter(Boolean) as { label: string; value: string; small?: string }[];
+].filter(Boolean) as { label: string; value: string; small?: string; live?: string; base?: number }[];
 ---
 
 <BaseLayout title={`${pkg.name} — 3pp store`} description={pkg.summary}>
@@ -79,7 +81,11 @@ const facts = [
       {facts.map((fact) => (
         <div class="fact">
           <p class="fact-label">{fact.label}</p>
-          <p class="fact-value">
+          <p
+            class="fact-value"
+            data-live-downloads={fact.live}
+            data-downloads-base={fact.base !== undefined ? String(fact.base) : undefined}
+          >
             {fact.value}
             {fact.small && <small>{fact.small}</small>}
           </p>

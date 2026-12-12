@@ -33,7 +33,9 @@ const hue = [...pkg.id].reduce((value, char) => (value * 31 + char.charCodeAt(0)
       </span>
       {downloads > 0 && (
         <span class="feature-stat">
-          <strong>{formatDownloads(downloads)}</strong>
+          <strong data-live-downloads={pkg.id} data-downloads-base={String(downloads)}>
+            {formatDownloads(downloads)}
+          </strong>
           downloads
         </span>
       )}
