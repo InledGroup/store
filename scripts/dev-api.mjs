@@ -73,6 +73,7 @@ const FILES = [
   { path: '/api/submissions', file: 'functions/api/submissions/index.ts' },
   { path: '/api/internal/bundle', file: 'functions/api/internal/bundle.ts' },
   { path: '/api/internal/audit', file: 'functions/api/internal/audit.ts' },
+  { path: '/api/stats/package', file: 'functions/api/stats/package.ts' },
   { path: '/auth/login', file: 'functions/auth/login.ts' },
   { path: '/auth/callback', file: 'functions/auth/callback.ts' },
   { path: '/auth/logout', file: 'functions/auth/logout.ts' },
@@ -112,6 +113,18 @@ export function devApi() {
             file = 'functions/api/profiles/[handle].ts';
             params = { handle: decodeURIComponent(profile[1]) };
           }
+          const download = url.pathname.match(
+            /^\/api\/download\/([^/]+)\/([^/]+)\/(\d+)\/([^/]+)$/,
+          );
+          if (download) {
+            file = 'functions/api/download/[id]/[version]/[index]/[file].ts';
+            params = {
+              id: decodeURIComponent(download[1]),
+              version: decodeURIComponent(download[2]),
+              index: download[3],
+              file: decodeURIComponent(download[4]),
+            };
+          }
           if (!file) return next();
 
           const module = await server.ssrLoadModule(path.resolve(file));
@@ -133,12 +146,15 @@ export function devApi() {
             body: ['GET', 'HEAD'].includes(method) ? undefined : body,
           });
 
+          const pending = [];
           const result = await handler({
             request: apiRequest,
             env,
             params,
-            waitUntil() {},
+            waitUntil(promise) { pending.push(promise); },
           });
+          // En local esperamos las tareas de fondo para poder probar las stats.
+          if (pending.length) await Promise.allSettled(pending);
 
           response.statusCode = result.status;
           result.headers.forEach((value, key) => response.setHeader(key, value));

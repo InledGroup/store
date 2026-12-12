@@ -17,8 +17,13 @@ export interface D1Database {
   batch(statements: D1Statement[]): Promise<unknown>;
 }
 
+export interface AssetsBinding {
+  fetch(input: Request | string): Promise<Response>;
+}
+
 export interface Env {
   DB: D1Database;
+  ASSETS?: AssetsBinding;
   STORE_ORIGIN?: string;
   LEGACY_ORIGIN?: string;
   COOKIE_DOMAIN?: string;

@@ -35,7 +35,7 @@ const activeSlug = path.startsWith('/category/') || path.startsWith('/categoria/
     {CATEGORIES.filter((category) => (counts[category.slug] || 0) > 0).map((category) => (
       <a href={`/category/${category.slug}`} class:list={{ active: activeSlug === category.slug }}>
         {category.name}
-        <span class="cat-count">{counts[category.slug] || 0}</span>
+        {(counts[category.slug] || 0) >= 25 && <span class="cat-count">{counts[category.slug]}</span>}
       </a>
     ))}
   </nav>

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
+import { asset } from '../lib/assets';
 ---
 
 <BaseLayout title="My account — 3pp store">
@@ -154,5 +155,5 @@ import Icon from '../components/Icon.astro';
       </div>
     </div>
   </section>
-  <script is:inline src="/cuenta.js"></script>
+  <script is:inline src={asset('cuenta.js')}></script>
 </BaseLayout>

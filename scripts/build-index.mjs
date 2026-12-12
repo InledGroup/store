@@ -36,6 +36,21 @@ const LEGACY_TYPES = {
 const ID_RE = /^[A-Za-z0-9][A-Za-z0-9._@+-]*$/;
 const SHA_RE = /^[A-Fa-f0-9]{64}$/;
 
+// Todas las descargas externas pasan por el contador de 3pp. Así se miden
+// igual desde la web y desde AppInstall, sin tocar el cliente.
+const DOWNLOAD_BASE = "https://3pp.inled.es/api/download";
+
+function countedUrl(id, version, assetIndex, sourceUrl) {
+  let name = "package";
+  try {
+    name = decodeURIComponent(new URL(sourceUrl).pathname.split("/").pop() || "") || "package";
+  } catch {
+    /* URL no válida: se usa el nombre genérico */
+  }
+  name = name.replace(/[^A-Za-z0-9._-]/g, "_").slice(0, 120) || "package";
+  return `${DOWNLOAD_BASE}/${encodeURIComponent(id)}/${encodeURIComponent(version)}/${assetIndex}/${encodeURIComponent(name)}`;
+}
+
 const args = new Set(process.argv.slice(2));
 const check = args.has("--check");
 const force = args.has("--force");
@@ -115,7 +130,7 @@ function buildPackage(packageDir) {
     if (!version) fail(`${id}: release without version`);
     if (!Array.isArray(release.assets)) fail(`${id} ${version}: assets must be a list`);
 
-    const assets = release.assets.map((asset) => {
+    const assets = release.assets.map((asset, assetIndex) => {
       const format = String(asset.format || "").trim().toLowerCase();
       const arch = String(asset.arch || "all").trim();
       if (asset.file) {
@@ -135,7 +150,8 @@ function buildPackage(packageDir) {
       if (!url) fail(`${id} ${version}: asset needs file or url`);
       if (!SHA_RE.test(digest)) fail(`${id} ${version}: external asset needs sha256`);
       return {
-        url,
+        url: countedUrl(id, version, assetIndex, url),
+        origin_url: url,
         format,
         arch,
         size: Math.max(0, Number(asset.size) || 0),
@@ -165,6 +181,9 @@ function buildPackage(packageDir) {
     if (Array.isArray(manifest[key]) && manifest[key].length) pkg[key] = manifest[key];
   }
   if (manifest.featured) pkg.featured = true;
+  if (Number.isFinite(Number(manifest.downloads))) {
+    pkg.downloads = Math.max(0, Math.floor(Number(manifest.downloads)));
+  }
   if (manifest.metadata) pkg.metadata = manifest.metadata;
 
   const icon = String(manifest.icon || "").trim();

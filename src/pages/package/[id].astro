@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Icon from '../../components/Icon.astro';
 import SecurityReport from '../../components/SecurityReport.astro';
-import { formatSize, packages, securityOf } from '../../data/catalog';
+import { downloadsOf, formatDownloads, formatSize, packages, securityOf } from '../../data/catalog';
 import { renderMarkdown } from '../../lib/markdown';
 
 export function getStaticPaths() {
@@ -14,6 +14,7 @@ export function getStaticPaths() {
 
 const { pkg } = Astro.props;
 const audit = securityOf(pkg);
+const downloads = downloadsOf(pkg);
 const readmeBase = String(pkg.metadata.readme_url || pkg.source || '');
 const hasReadme = Boolean(pkg.readme.trim());
 const description = pkg.description && pkg.description !== pkg.summary ? pkg.description : '';
@@ -35,6 +36,7 @@ const developerHandle = pkg.developer
 
 const facts = [
   audit ? { label: 'Security', value: `${audit.score}/100`, small: audit.status || '' } : null,
+  downloads > 0 ? { label: 'Downloads', value: formatDownloads(downloads) } : null,
   { label: 'Category', value: pkg.category },
   pkg.developer ? { label: 'Developer', value: pkg.developer } : null,
   pkg.version ? { label: 'Version', value: pkg.version } : null,
@@ -63,9 +65,14 @@ const facts = [
         <p class="pkg-cat">{pkg.category}</p>
       </div>
       <div class="pkg-buy">
-        <button class="get" type="button" data-open-installer data-appinstall={appInstallUrl}>Get</button>
+        <button class="get get-shine" type="button" data-open-installer data-appinstall={appInstallUrl}>Get</button>
         <small>Opens AppInstall</small>
-      </div>
+        {audit && (
+          <a class="vt-badge" href="#pkg-audit">
+            <Icon name="shield-check" size={13} />
+            Scanned with VirusTotal and AI agent
+          </a>
+        )}      </div>
     </div>
 
     <div class="facts">
@@ -83,8 +90,8 @@ const facts = [
     <div class="pkg-inner">
       <div class="install-note">
         <strong>You need AppInstall to download</strong>
-        <p>AppInstall is the client that downloads and installs packages from this
-        store, and verifies each package's SHA-256. Add the repository from
+        <p>AppInstall is the app that downloads and installs packages from this
+        store. Add the repository from
         <a href="https://apt.inled.es" target="_blank" rel="noopener">apt.inled.es</a>
         or build it from
         <a href="https://github.com/InledGroup/appinstall" target="_blank" rel="noopener">GitHub</a>.</p>
@@ -141,6 +148,14 @@ const facts = [
               <code>{pkg.installCommand}</code>
               <Icon name="copy" size={14} />
             </button>
+            {pkg.asset && (
+              <p class="side-source">
+                <a class="back" href={`${pkg.asset.url}?src=web`}>
+                  <Icon name="download" size={14} />
+                  Direct download
+                </a>
+              </p>
+            )}
             {pkg.source && /^https?:\/\//i.test(pkg.source) && (
               <p class="side-source">
                 <a class="back" href={pkg.source} target="_blank" rel="noopener noreferrer">

@@ -269,15 +269,16 @@
   });
 
   /* ── Color del hero desde el icono ───────────────────────────────────── */
-  const hero = $('.pkg-hero[data-icon]');
-  const iconUrl = hero?.dataset.icon;
-  if (hero && iconUrl) {
-    const photo = document.createElement('img');
-    photo.className = 'hero-photo';
-    photo.alt = '';
-    photo.src = iconUrl;
-    photo.referrerPolicy = 'no-referrer';
-    hero.prepend(photo);
+  const paintFromIcon = (target, iconUrl, photoClass) => {
+    if (!target || !iconUrl) return;
+    if (!target.querySelector(`.${photoClass}`)) {
+      const photo = document.createElement('img');
+      photo.className = photoClass;
+      photo.alt = '';
+      photo.src = iconUrl;
+      photo.referrerPolicy = 'no-referrer';
+      target.prepend(photo);
+    }
 
     const image = new Image();
     image.crossOrigin = 'anonymous';
@@ -311,12 +312,18 @@
           .map((entry) => [entry.r / entry.n, entry.g / entry.n, entry.b / entry.n]);
         if (!colors.length) return;
         const lift = (color, amount) => `#${color.map((value) => Math.max(0, Math.min(255, Math.round(value + amount))).toString(16).padStart(2, '0')).join('')}`;
-        hero.style.setProperty('--c1', lift(colors[0], 18));
-        hero.style.setProperty('--c2', lift(colors[1] || colors[0], 4));
+        target.style.setProperty('--c1', lift(colors[0], 18));
+        target.style.setProperty('--c2', lift(colors[1] || colors[0], 4));
       } catch {
         /* Canvas contaminado (icono sin CORS): queda el icono desenfocado. */
       }
     };
     image.src = iconUrl;
-  }
+  };
+
+  const hero = $('.pkg-hero[data-icon]');
+  paintFromIcon(hero, hero?.dataset.icon, 'hero-photo');
+
+  const feature = $('.feature[data-feature-icon]');
+  paintFromIcon(feature?.querySelector('.feature-banner'), feature?.dataset.featureIcon, 'feature-art');
 })();

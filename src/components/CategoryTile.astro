@@ -6,9 +6,11 @@ interface Props {
 }
 
 const { name, slug, count } = Astro.props;
+// Small numbers make the store look empty: only show a count when it is big.
+const showCount = count >= 25;
 ---
 
 <a class="cat-card" href={`/category/${slug}`}>
   <span class="cat-name">{name}</span>
-  <span class="cat-count">{count}</span>
+  {showCount && <span class="cat-count">{count}</span>}
 </a>

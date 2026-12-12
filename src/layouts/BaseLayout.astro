@@ -1,6 +1,7 @@
 ---
 import Sidebar from '../components/Sidebar.astro';
 import InstallDialog from '../components/InstallDialog.astro';
+import { asset } from '../lib/assets';
 
 interface Props {
   title: string;
@@ -22,8 +23,8 @@ const {
   <meta name="description" content={description}>
   <link rel="icon" type="image/png" href="/inled-icon.png">
   <link rel="canonical" href={`https://3pp.inled.es${Astro.url.pathname}`}>
-  <link rel="stylesheet" href="/style.css">
-  <script is:inline src="/theme.js"></script>
+  <link rel="stylesheet" href={asset('style.css')}>
+  <script is:inline src={asset('theme.js')}></script>
 </head>
 <body>
   <div class="moved-banner" id="moved-banner" hidden>
@@ -55,7 +56,8 @@ const {
     </main>
   </div>
   <InstallDialog />
-  <script is:inline src="/store.js"></script>
-  <script is:inline src="/moved.js"></script>
+  <script is:inline src={asset('store.js')}></script>
+  <script is:inline src={asset('moved.js')}></script>
+  <script is:inline defer src="https://stats.inled.es/n.js" data-k="st_dd4129be73e37382887d02ba"></script>
 </body>
 </html>

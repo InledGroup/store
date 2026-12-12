@@ -15,7 +15,7 @@
       "description": "Shows AI provider usage in the GNOME panel.",
       "version": "1.0.8",
       "author": "jaimegh-es",
-      "download_url": "https://github.com/InledGroup/store/releases/download/codexbar-inled.es-v1.0.8/codexbar-inled.es-1.0.8.bin",
+      "download_url": "https://3pp.inled.es/api/download/codexbar%40inled.es/1.0.8/0/codexbar-inled.es-1.0.8.bin",
       "icon_url": "https://hosted.inled.es/codexbar-logo.png",
       "demo_urls": [],
       "github_url": "https://github.com/InledGroup/codexbar-gnome",
@@ -190,7 +190,7 @@
         "readme": "packages/codexbar@inled.es/README.md"
       },
       "formats": {
-        "zip": "https://github.com/InledGroup/store/releases/download/codexbar-inled.es-v1.0.8/codexbar-inled.es-1.0.8.bin"
+        "zip": "https://3pp.inled.es/api/download/codexbar%40inled.es/1.0.8/0/codexbar-inled.es-1.0.8.bin"
       }
     },
     {
@@ -200,7 +200,7 @@
       "description": "Autonomous Discord Bot Gateway connecting server channels and DMs to Sayri AI Agents with persistent conversation memory (/new), guest access kill switch (/guests), channel summaries (/resume), and OTP desktop pairing.",
       "version": "1.1.0",
       "author": "jaimegh-es",
-      "download_url": "https://github.com/Inled-Pulsar-OS/packages/releases/download/v1.1.0/sayri-gateway-discord.zip",
+      "download_url": "https://3pp.inled.es/api/download/sayri-gateway-discord/1.1.0/0/sayri-gateway-discord.zip",
       "icon_url": "https://hosted.inled.es/cdn/sayri-gateway-discord.png",
       "demo_urls": [],
       "github_url": "https://github.com/Inled-Pulsar-OS/packages",
@@ -230,7 +230,7 @@
         "readme": "packages/sayri-gateway-discord/README.md"
       },
       "formats": {
-        "zip": "https://github.com/Inled-Pulsar-OS/packages/releases/download/v1.1.0/sayri-gateway-discord.zip"
+        "zip": "https://3pp.inled.es/api/download/sayri-gateway-discord/1.1.0/0/sayri-gateway-discord.zip"
       }
     },
     {
@@ -240,7 +240,7 @@
       "description": "iOS-style Notes app for Linux. Features a clean, minimal interface with folder/tag organization, favorites, search, dark mode, and rich text editing. Built with Electron.",
       "version": "1.1.0",
       "author": "ggg610523-lab",
-      "download_url": "https://github.com/InledGroup/store/releases/download/packages/com.ios-notes.app.deb",
+      "download_url": "https://3pp.inled.es/api/download/com.ios-notes.app/1.1.0/0/com.ios-notes.app.deb",
       "icon_url": "",
       "demo_urls": [],
       "github_url": "https://github.com/ggg610523-lab/notes",
@@ -270,8 +270,8 @@
         "readme": "packages/com.ios-notes.app/README.md"
       },
       "formats": {
-        "deb": "https://github.com/InledGroup/store/releases/download/packages/com.ios-notes.app.deb",
-        "arch": "https://github.com/InledGroup/store/releases/download/packages/com.ios-notes.app.pkg.tar.zst"
+        "deb": "https://3pp.inled.es/api/download/com.ios-notes.app/1.1.0/0/com.ios-notes.app.deb",
+        "arch": "https://3pp.inled.es/api/download/com.ios-notes.app/1.1.0/1/com.ios-notes.app.pkg.tar.zst"
       }
     },
     {
@@ -281,7 +281,7 @@
       "description": "Prism ML Server",
       "version": "0.1.3",
       "author": "jaimegh-es",
-      "download_url": "https://github.com/InledGroup/store/releases/download/packages/sayri-prismml.zip",
+      "download_url": "https://3pp.inled.es/api/download/sayri-prismml/0.1.3/0/sayri-prismml.zip",
       "icon_url": "https://hosted.inled.es/cdn/sayri-prismml.png",
       "demo_urls": [],
       "github_url": "https://github.com/Inled-Pulsar-OS/packages",
@@ -310,7 +310,7 @@
         "readme": "packages/sayri-prismml/README.md"
       },
       "formats": {
-        "zip": "https://github.com/InledGroup/store/releases/download/packages/sayri-prismml.zip"
+        "zip": "https://3pp.inled.es/api/download/sayri-prismml/0.1.3/0/sayri-prismml.zip"
       }
     },
     {
@@ -320,7 +320,7 @@
       "description": "Bridges Sayri subagents with Telegram private chats and group channels with Desktop OTP pairing. Each user authorizes via PIN on first message — no hardcoded usernames.",
       "version": "1.1.0",
       "author": "jaimegh-es",
-      "download_url": "https://github.com/Inled-Pulsar-OS/packages/releases/download/v1.1.0/sayri-gateway-telegram.zip",
+      "download_url": "https://3pp.inled.es/api/download/sayri-gateway-telegram/1.1.0/0/sayri-gateway-telegram.zip",
       "icon_url": "https://hosted.inled.es/cdn/sayri-gateway-telegram.png",
       "demo_urls": [],
       "github_url": "https://github.com/Inled-Pulsar-OS/packages",
@@ -351,7 +351,7 @@
         "readme": "packages/sayri-gateway-telegram/README.md"
       },
       "formats": {
-        "zip": "https://github.com/Inled-Pulsar-OS/packages/releases/download/v1.1.0/sayri-gateway-telegram.zip"
+        "zip": "https://3pp.inled.es/api/download/sayri-gateway-telegram/1.1.0/0/sayri-gateway-telegram.zip"
       }
     }
   ]

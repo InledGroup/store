@@ -1,0 +1,147 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import { packages } from '../../data/catalog';
+import { asset } from '../../lib/assets';
+
+export function getStaticPaths() {
+  return packages.map((pkg) => ({
+    params: { id: pkg.id },
+    props: { pkg },
+  }));
+}
+
+const { pkg } = Astro.props;
+---
+
+<BaseLayout title={`Stats — ${pkg.name} — 3pp store`} description={`Download statistics for ${pkg.name}.`}>
+  <section class="view view-stats" data-stats-pkg={pkg.id}>
+    <a class="back" href="/account">
+      <Icon name="arrow-left" size={15} />
+      Back to my account
+    </a>
+
+    <header class="stats-head">
+      <div>
+        <p class="kicker">Owner statistics</p>
+        <h1 class="page-title">{pkg.name}</h1>
+        <p class="stats-sub">Downloads counted at the store link. Web and AppInstall downloads are included.</p>
+      </div>
+      <div class="periods" role="group" aria-label="Period">
+        <button type="button" data-days="7">7 days</button>
+        <button type="button" data-days="30" class="is-active">30 days</button>
+        <button type="button" data-days="90">90 days</button>
+      </div>
+    </header>
+
+    <p class="empty" id="stats-state">Loading stats…</p>
+
+    <div id="stats-body" hidden>
+      <div class="kpis">
+        <div class="kpi"><span>Downloads</span><strong id="stat-total">—</strong><small>in this period</small></div>
+        <div class="kpi"><span>Today</span><strong id="stat-today">—</strong><small>UTC</small></div>
+        <div class="kpi"><span>Top country</span><strong id="stat-country">—</strong><small>by downloads</small></div>
+        <div class="kpi"><span>Top system</span><strong id="stat-os">—</strong><small>by downloads</small></div>
+      </div>
+
+      <section class="stats-panel">
+        <div class="panel-head"><h2>Downloads per day</h2><span class="hint">UTC</span></div>
+        <div class="bars" id="chart-days" aria-label="Downloads per day"></div>
+      </section>
+
+      <section class="stats-panel">
+        <div class="panel-head"><h2>Hours</h2><span class="hint">UTC</span></div>
+        <div class="bars bars--hours" id="chart-hours" aria-label="Downloads per hour"></div>
+      </section>
+
+      <div class="stats-grid">
+        <section class="stats-panel">
+          <div class="panel-head"><h2>Countries</h2></div>
+          <div class="rank" id="list-countries"></div>
+        </section>
+        <section class="stats-panel">
+          <div class="panel-head"><h2>Operating systems</h2></div>
+          <div class="rank" id="list-os"></div>
+        </section>
+        <section class="stats-panel">
+          <div class="panel-head"><h2>Browsers</h2></div>
+          <div class="rank" id="list-browsers"></div>
+        </section>
+        <section class="stats-panel">
+          <div class="panel-head"><h2>Source</h2></div>
+          <div class="rank" id="list-sources"></div>
+        </section>
+        <section class="stats-panel">
+          <div class="panel-head"><h2>Versions</h2></div>
+          <div class="rank" id="list-versions"></div>
+        </section>
+      </div>
+
+      <p class="stats-note">
+        No IP addresses or full user agents are stored. Each download adds one
+        aggregated row (day, hour, country, OS, browser, source, version).
+      </p>
+    </div>
+  </section>
+
+  <script is:inline src={asset('stats.js')}></script>
+</BaseLayout>
+
+<style>
+  .view-stats { padding: 28px 40px 80px; max-width: 1100px; }
+  .stats-head {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    gap: 20px; flex-wrap: wrap; margin: 18px 0 22px;
+  }
+  .kicker {
+    margin: 0 0 6px; font-size: 11px; font-weight: 650; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--tertiary);
+  }
+  .page-title { margin: 0; font-size: 30px; letter-spacing: -.03em; }
+  .stats-sub { margin: 6px 0 0; color: var(--secondary); font-size: 13px; }
+  .periods { display: inline-flex; gap: 2px; padding: 3px; border-radius: 9px; background: var(--surface); border: 1px solid var(--hairline); }
+  .periods button {
+    border: 0; background: transparent; color: var(--secondary);
+    padding: 6px 12px; border-radius: 7px; cursor: pointer; font-size: 12px; font-weight: 600;
+  }
+  .periods button.is-active { background: var(--surface-2); color: var(--text); }
+  .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
+  .kpi {
+    background: var(--surface); border: 1px solid var(--hairline);
+    border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 3px;
+  }
+  .kpi span { font-size: 11px; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; color: var(--tertiary); }
+  .kpi strong { font-size: 26px; font-weight: 700; letter-spacing: -.02em; }
+  .kpi small { font-size: 11px; color: var(--tertiary); }
+  .stats-panel {
+    background: var(--surface); border: 1px solid var(--hairline);
+    border-radius: 12px; padding: 16px 18px; margin-bottom: 12px; min-width: 0;
+  }
+  .panel-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .panel-head h2 { margin: 0; font-size: 13px; font-weight: 650; }
+  .panel-head .hint { font-size: 11px; color: var(--tertiary); }
+  .bars { display: flex; align-items: flex-end; gap: 2px; height: 140px; }
+  .bars--hours { height: 100px; }
+  .bar { flex: 1; min-width: 2px; background: var(--accent); border-radius: 3px 3px 0 0; opacity: .85; }
+  .bar:hover { opacity: 1; }
+  .bar[data-zero="1"] { background: var(--hairline); }
+  .stats-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .stats-grid .stats-panel { margin-bottom: 0; }
+  .rank { display: flex; flex-direction: column; gap: 8px; }
+  .rank-row { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; font-size: 12.5px; }
+  .rank-bar { position: relative; height: 22px; border-radius: 6px; background: var(--surface-2); overflow: hidden; }
+  .rank-bar i { position: absolute; inset: 0 auto 0 0; background: var(--accent-soft); }
+  .rank-bar span { position: relative; z-index: 1; padding: 0 8px; line-height: 22px; }
+  .rank-n { font-variant-numeric: tabular-nums; color: var(--secondary); }
+  .stats-note { font-size: 11.5px; color: var(--tertiary); margin: 16px 0 0; max-width: 680px; line-height: 1.5; }
+  @media (max-width: 900px) {
+    .view-stats { padding: 22px 20px 70px; }
+    .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .stats-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 560px) {
+    .view-stats { padding: 18px 14px 60px; }
+    .page-title { font-size: 25px; }
+    .bars { height: 110px; }
+  }
+</style>

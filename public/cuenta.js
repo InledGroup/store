@@ -62,6 +62,11 @@
       viewLink.href = `/package/${encodeURIComponent(pkg.id)}`;
       viewLink.textContent = 'View in store';
 
+      const statsLink = document.createElement('a');
+      statsLink.className = 'stats-btn';
+      statsLink.href = `/stats/${encodeURIComponent(pkg.id)}`;
+      statsLink.innerHTML = `${icon('<path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>')}<span>Download stats</span>`;
+
       const updateLink = document.createElement('a');
       updateLink.className = 'detail';
       updateLink.href = `/update?id=${encodeURIComponent(pkg.id)}`;
@@ -72,7 +77,7 @@
       editLink.href = `/edit?id=${encodeURIComponent(pkg.id)}`;
       editLink.textContent = 'Edit details';
 
-      actions.append(viewLink, updateLink, editLink);
+      actions.append(viewLink, statsLink, updateLink, editLink);
       main.append(title, meta, actions);
       row.append(main);
       list.append(row);

@@ -1,0 +1,43 @@
+---
+import Icon from './Icon.astro';
+import type { PackageRecord } from '../data/catalog';
+import { downloadsOf, formatDownloads } from '../data/catalog';
+
+interface Props {
+  pkg: PackageRecord;
+}
+
+const { pkg } = Astro.props;
+const href = `/package/${encodeURIComponent(pkg.id)}`;
+const downloads = downloadsOf(pkg);
+const letter = (pkg.name || '?').trim().slice(0, 1).toUpperCase() || '?';
+const hue = [...pkg.id].reduce((value, char) => (value * 31 + char.charCodeAt(0)) % 360, 7);
+---
+
+<a class="feature" href={href} data-feature-icon={pkg.icon}>
+  <span class="feature-banner" aria-hidden="true">
+    {pkg.icon && <img class="feature-art" src={pkg.icon} alt="" referrerpolicy="no-referrer" loading="lazy" />}
+  </span>
+  <span class="feature-body">
+    <span class="feature-kicker">
+      <Icon name="download" size={12} />
+      Most downloaded
+    </span>
+    <span class="feature-title">{pkg.name}</span>
+    <span class="feature-summary">{pkg.summary}</span>
+    <span class="feature-foot">
+      <span class="feature-icon">
+        {pkg.icon
+          ? <img src={pkg.icon} alt="" referrerpolicy="no-referrer" />
+          : <span class={`monogram mono-${hue % 8}`}>{letter}</span>}
+      </span>
+      {downloads > 0 && (
+        <span class="feature-stat">
+          <strong>{formatDownloads(downloads)}</strong>
+          downloads
+        </span>
+      )}
+      <span class="feature-cta">View package</span>
+    </span>
+  </span>
+</a>

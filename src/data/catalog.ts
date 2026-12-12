@@ -57,6 +57,8 @@ export interface PackageRecord {
   icon: string;
   screenshots: string[];
   featured: boolean;
+  /** Total downloads: the imported baseline (see `downloads` in the manifest). */
+  downloads: number;
   releases: Release[];
   version: string;
   notes: string;
@@ -81,6 +83,7 @@ interface RawPackage {
   icon?: string;
   screenshots?: string[];
   featured?: boolean;
+  downloads?: number;
   releases?: Release[];
   metadata?: PackageMetadata;
 }
@@ -166,6 +169,7 @@ function load(): PackageRecord[] {
       icon: pkg.icon || '',
       screenshots: pkg.screenshots || [],
       featured: Boolean(pkg.featured),
+      downloads: Math.max(0, Math.floor(Number(pkg.downloads) || 0)),
       releases,
       version: release?.version || '',
       notes: release?.notes || '',
@@ -190,6 +194,24 @@ export const catalogUpdatedAt: string = (() => {
     return '';
   }
 })();
+
+/** Only counts big enough to look like real traction are ever shown. */
+export const DOWNLOAD_FLOOR = 100;
+
+export function downloadsOf(pkg: PackageRecord): number {
+  return pkg.downloads >= DOWNLOAD_FLOOR ? pkg.downloads : 0;
+}
+
+export function formatDownloads(value: number): string {
+  return new Intl.NumberFormat('en-US').format(value);
+}
+
+/** The most downloaded package, used for the home page highlight. */
+export function mostDownloaded(): PackageRecord | null {
+  return packages
+    .filter((pkg) => downloadsOf(pkg) > 0)
+    .sort((a, b) => downloadsOf(b) - downloadsOf(a))[0] || null;
+}
 
 export function countsByCategory(): Record<string, number> {
   const counts: Record<string, number> = {};
